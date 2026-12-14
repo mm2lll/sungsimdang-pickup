@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성심당 운영자 관리</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #f8f3eb;
+            font-family: Arial, sans-serif;
+            color: #493324;
+        }
+        header {
+            background: #56351f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        main {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        th { background: #f3e7d8; }
+        input {
+            width: 85px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button, .link {
+            display: inline-block;
+            background: #795032;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .waiting { color: #d68b00; }
+        .called { color: #1565c0; }
+        .completed { color: #278344; }
+        .soldout { color: #c62828; }
+        .bread {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .table-wrap { overflow-x: auto; }
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>성심당 운영자 관리</h1>
+    <p>본점 대기 및 픽업 관리 시스템</p>
+</header>
+
+<main>
+    <nav>
+        <a class="link" href="/">고객 화면</a>
+        <a class="link" href="/admin">새로고침</a>
+        <a class="link" href="/report">당일 영업 내역</a>
+    </nav>
+
+    <section>
+        <h2>1. 생산 수량 및 재고 관리</h2>
+
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>빵 이름</th>
+                <th>최근 생산량</th>
+                <th>남은 수량</th>
+                <th>생산 수량 등록</th>
+            </tr>
+
+            {% for bread in breads %}
+            <tr>
+                <td>{{ bread.name }}</td>
+                <td>{{ bread.production }}개</td>
+                <td>
+                    {% if bread.stock == 0 %}
+                    <strong class="soldout">품절</strong>
+                    {% else %}
+                    {{ bread.stock }}개
+                    {% endif %}
+                </td>
+                <td>
+                    <form action="/production" method="POST">
+                        <input type="hidden" name="bread_id"
+                               value="{{ bread.id }}">
+                        <input type="number" name="quantity"
+                               min="1" required>
+                        <button type="submit">등록</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. 현장 고객 대기 등록</h2>
+
+        <form action="/reserve" method="POST">
+            <input type="hidden" name="source" value="현장">
+
+            {% for bread in breads %}
+            <div class="bread">
+                <span>
+                    {{ bread.name }}
+                    (남은 수량: {{ bread.stock }}개)
+                </span>
+
+                <input type="number"
+                       name="bread_{{ bread.id }}"
+                       min="0"
+                       max="{{ bread.stock }}"
+                       value="0"
+                       {% if bread.stock == 0 %}disabled{% endif %}>
+            </div>
+            {% endfor %}
+
+            <br>
+            <button type="submit">현장 고객 대기번호 발급</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>3. 통합 대기열 관리</h2>
+
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>대기번호</th>
+                <th>등록 경로</th>
+                <th>예약 상품</th>
+                <th>등록 시간</th>
+                <th>현재 상태</th>
+                <th>상태 변경</th>
+            </tr>
+
+            {% for q in queues %}
+            <tr>
+                <td><strong>{{ q.id }}번</strong></td>
+                <td>{{ q.source }}</td>
+                <td>{{ q.items }}</td>
+                <td>{{ q.created_at }}</td>
+
+                <td>
+                    {% if q.status == '대기' %}
+                    <strong class="waiting">대기</strong>
+                    {% elif q.status == '호출' %}
+                    <strong class="called">호출</strong>
+                    {% else %}
+                    <strong class="completed">수령완료</strong>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if q.status != '수령완료' %}
+                    <form action="/update_status/{{ q.id }}"
+                          method="POST">
+
+                        {% if q.status == '대기' %}
+                        <button type="submit">호출</button>
+                        {% else %}
+                        <button type="submit">수령완료</button>
+                        {% endif %}
+
+                    </form>
+                    {% else %}
+                    처리 완료
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">등록된 고객이 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성심당 당일 영업 내역</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #f8f3eb;
+            font-family: Arial, sans-serif;
+            color: #493324;
+        }
+        header {
+            background: #56351f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        main {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+        section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th { background: #f3e7d8; }
+        a {
+            display: inline-block;
+            background: #795032;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        .table-wrap { overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>당일 영업 내역</h1>
+    <p>성심당 본점 운영 보고서</p>
+</header>
+
+<main>
+    <a href="/admin">운영자 화면 돌아가기</a>
+
+    <section>
+        <h2>1. 빵별 당일 예약 수량</h2>
+        <table>
+            <tr>
+                <th>빵 이름</th>
+                <th>총 예약 수량</th>
+            </tr>
+
+            {% for bread in sales %}
+            <tr>
+                <td>{{ bread.name }}</td>
+                <td>{{ bread.total }}개</td>
+            </tr>
+            {% endfor %}
+
+            <tr>
+                <th>전체 예약 수량</th>
+                <th>{{ sales | sum(attribute='total') }}개</th>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>2. 대기번호별 처리 내역</h2>
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>대기번호</th>
+                <th>등록 경로</th>
+                <th>최종 상태</th>
+                <th>등록 시간</th>
+            </tr>
+
+            {% for q in queues %}
+            <tr>
+                <td>{{ q.id }}번</td>
+                <td>{{ q.source }}</td>
+                <td>{{ q.status }}</td>
+                <td>{{ q.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">당일 예약 내역이 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

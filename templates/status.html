@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성심당 대기 상태 조회</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #f8f3eb;
+            font-family: Arial, sans-serif;
+            color: #493324;
+        }
+        header {
+            background: #56351f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+        main {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .number {
+            font-size: 60px;
+            font-weight: bold;
+            color: #795032;
+        }
+        .waiting { color: #d68b00; }
+        .called { color: #1565c0; }
+        .completed { color: #278344; }
+        a {
+            display: block;
+            padding: 15px;
+            margin-top: 15px;
+            background: #795032;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+    {% if customer and customer.status != '수령완료' %}
+    <meta http-equiv="refresh" content="5">
+    {% endif %}
+</head>
+<body>
+
+<header>
+    <h1>성심당</h1>
+    <p>내 대기 상태 조회</p>
+</header>
+
+<main>
+    <section>
+        {% if customer %}
+
+        <p>나의 대기번호</p>
+        <div class="number">{{ customer.id }}번</div>
+
+        <p>등록 경로: {{ customer.source }}</p>
+
+        {% if customer.status == '대기' %}
+        <h2 class="waiting">대기 중</h2>
+        <p>내 앞 대기 인원</p>
+        <h1>{{ ahead }}명</h1>
+        <p>순서가 될 때까지 기다려주세요.</p>
+
+        {% elif customer.status == '호출' %}
+        <h2 class="called">픽업 가능</h2>
+        <p>매장에서 예약한 빵을 수령해주세요.</p>
+
+        {% else %}
+        <h2 class="completed">수령완료</h2>
+        <p>이용해 주셔서 감사합니다.</p>
+        {% endif %}
+
+        <p>등록 시간: {{ customer.created_at }}</p>
+
+        {% if customer.status != '수령완료' %}
+        <small>5초마다 자동 갱신됩니다.</small>
+        {% endif %}
+
+        {% else %}
+        <h2>대기번호를 찾을 수 없습니다.</h2>
+        <p>대기번호를 다시 확인해주세요.</p>
+        {% endif %}
+
+        <a href="/">고객 화면으로 돌아가기</a>
+    </section>
+</main>
+
+</body>
+</html>

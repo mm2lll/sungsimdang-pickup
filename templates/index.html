@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>성심당 | 베이커리 픽업</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    background: #f8f5ed;
+    color: #35291f;
+    font-family: "Malgun Gothic", sans-serif;
+}
+.topbar {
+    background: #293b2b;
+    color: #e5d4ae;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+nav {
+    background: #fffdf7;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #ded2bc;
+}
+.brand {
+    font-family: "Batang", serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #293b2b;
+    letter-spacing: 5px;
+}
+.nav-menu {
+    display: flex;
+    gap: 22px;
+}
+nav a {
+    color: #493b2b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+header {
+    background:
+        linear-gradient(90deg, #20170bbb, #20170b66),
+        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=85')
+        center/cover;
+    padding: 100px 8%;
+    color: #fff8e7;
+}
+header h1 {
+    font-family: "Batang", serif;
+    font-size: 52px;
+    line-height: 1.5;
+    margin: 18px 0;
+}
+header p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+.english {
+    font-family: Georgia, serif;
+    color: #e5c68d;
+    letter-spacing: 5px;
+    font-size: 14px;
+}
+.hero-button {
+    display: inline-block;
+    background: #e3cc9f;
+    color: #35291f;
+    padding: 15px 30px;
+    text-decoration: none;
+    margin-top: 15px;
+    font-weight: bold;
+}
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 20px;
+}
+.waiting {
+    background: #293b2b;
+    color: #fffdf7;
+    padding: 25px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px;
+}
+.waiting h3 {
+    margin: 0;
+}
+.waiting p {
+    font-size: 13px;
+    color: #d6d9cb;
+}
+.waiting strong {
+    font-size: 42px;
+    color: #e3cc9f;
+}
+.heading {
+    text-align: center;
+    padding: 50px 0 30px;
+}
+.heading span {
+    font-family: Georgia, serif;
+    color: #a18a5e;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+.heading h2 {
+    font-family: "Batang", serif;
+    font-size: 35px;
+    margin: 15px 0;
+}
+.heading p {
+    font-size: 14px;
+    color: #887d6d;
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.product {
+    background: #fffdf8;
+    border: 1px solid #e1d8c5;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: .2s;
+}
+.product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #00000015;
+}
+.picture {
+    position: relative;
+    height: 280px;
+    background: #f0e9d9;
+    overflow: hidden;
+}
+.picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+}
+.tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #293b2b;
+    color: white;
+    padding: 8px 13px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+.tag.sold {
+    background: #9c3c32;
+}
+.info {
+    padding: 23px;
+}
+.info h3 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+.product-en {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    color: #a18a5e;
+    letter-spacing: 2px;
+}
+.description {
+    color: #8a8070;
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 45px;
+}
+.stock {
+    background: #e7efdf;
+    color: #42663a;
+    padding: 8px 12px;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+.soldout {
+    background: #f3dfda;
+    color: #a3372c;
+    padding: 8px 12px;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+}
+.quantity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e8dfce;
+    padding-top: 18px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+input {
+    border: 1px solid #cfc3ad;
+    background: white;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 16px;
+}
+.quantity {
+    width: 70px;
+    text-align: center;
+}
+input:disabled {
+    background: #e8e4dc;
+}
+button {
+    border: none;
+    background: #293b2b;
+    color: white;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+}
+button:hover {
+    background: #486348;
+}
+.reserve-box {
+    background: #fffdf8;
+    border: 1px solid #ded2bc;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 6px;
+}
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.total strong {
+    font-size: 25px;
+    color: #293b2b;
+}
+.lookup {
+    background: #fffdf8;
+    border: 1px solid #ded2bc;
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 6px;
+}
+.lookup h2 {
+    font-family: "Batang", serif;
+}
+.lookup input {
+    width: 100%;
+    margin: 15px 0;
+}
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+.step {
+    background: #eee5d3;
+    text-align: center;
+    padding: 25px 10px;
+    border-radius: 6px;
+}
+.step strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #9a8050;
+    margin-bottom: 12px;
+}
+footer {
+    background: #293b2b;
+    color: #d9c9a6;
+    text-align: center;
+    padding: 45px 20px;
+    font-size: 13px;
+    line-height: 2;
+}
+footer h2 {
+    font-family: "Batang", serif;
+    font-size: 32px;
+    letter-spacing: 6px;
+}
+footer a {
+    color: #fffdf8;
+}
+@media(max-width: 800px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .picture {
+        height: 190px;
+    }
+    .info {
+        padding: 15px;
+    }
+    .info h3 {
+        font-size: 18px;
+    }
+    header {
+        padding: 65px 20px;
+    }
+    header h1 {
+        font-size: 35px;
+    }
+    .waiting {
+        padding: 20px;
+    }
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media(max-width: 380px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    SUNGSIMDANG · SINCE 1956
+</div>
+
+<nav>
+    <div class="brand">성심당</div>
+
+    <div class="nav-menu">
+        <a href="#menu">베이커리</a>
+        <a href="#lookup">대기번호 조회</a>
+        <a href="#guide">이용 안내</a>
+    </div>
+</nav>
+
+<header>
+    <div class="english">BAKERY & PICKUP</div>
+
+    <h1>
+        따뜻한 빵으로<br>
+        행복을 전합니다.
+    </h1>
+
+    <p>
+        기다림은 줄이고, 행복은 더하고.<br>
+        성심당 베이커리 대기 픽업 서비스
+    </p>
+
+    <a class="hero-button" href="#menu">
+        오늘의 빵 만나보기
+    </a>
+</header>
+
+<main>
+
+<div class="waiting">
+    <div>
+        <h3>대전 본점 대기 현황</h3>
+        <p>예약 후 대기번호를 확인해주세요.</p>
+    </div>
+
+    <strong>{{ waiting }}명</strong>
+</div>
+
+<div class="heading" id="menu">
+    <span>OUR SIGNATURE BAKERY</span>
+    <h2>성심당 대표 베이커리</h2>
+    <p>오늘 준비된 빵을 예약해보세요.</p>
+</div>
+
+<form action="/reserve" method="POST">
+
+<input type="hidden" name="source" value="모바일">
+
+<div class="products">
+
+{% set images = {
+    1: 'soboro.webp',
+    2: 'buchu.webp',
+    3: 'guma.webp',
+    4: 'baguette.webp'
+} %}
+
+{% for bread in breads %}
+
+<div class="product">
+
+    <div class="picture">
+
+        {% if bread.id == 5 %}
+
+        <img
+            src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80"
+            alt="소금빵 참고 이미지"
+            onerror="this.style.display='none';"
+        >
+
+        {% else %}
+
+        <img
+            src="{{ url_for('static', filename='images/' + images[bread.id]) }}"
+            alt="{{ bread.name }}"
+            onerror="this.style.display='none';"
+        >
+
+        {% endif %}
+
+        {% if bread.stock == 0 %}
+        <div class="tag sold">SOLD OUT</div>
+        {% elif bread.id == 1 %}
+        <div class="tag">BEST SELLER</div>
+        {% else %}
+        <div class="tag">FRESH BAKERY</div>
+        {% endif %}
+
+    </div>
+
+    <div class="info">
+
+        <div class="product-en">
+            {% if bread.id == 1 %}
+            FRIED SOBORO
+            {% elif bread.id == 2 %}
+            CHIVE BREAD
+            {% elif bread.id == 3 %}
+            SWEET POTATO SOBORO
+            {% elif bread.id == 4 %}
+            POLLACK ROE BAGUETTE
+            {% else %}
+            SALT BUTTER ROLL
+            {% endif %}
+        </div>
+
+        <h3>{{ bread.name }}</h3>
+
+        <p class="description">
+            {% if bread.id == 1 %}
+            바삭한 소보로와 달콤한 팥앙금이 어우러진 대표 메뉴.
+            {% elif bread.id == 2 %}
+            향긋한 부추와 담백한 속재료가 어우러진 판타롱 부추빵.
+            {% elif bread.id == 3 %}
+            달콤한 고구마와 바삭한 소보로의 조화.
+            {% elif bread.id == 4 %}
+            짭조름한 명란과 바삭한 바게트의 풍미.
+            {% else %}
+            고소한 버터와 은은한 소금의 담백한 풍미.
+            {% endif %}
+        </p>
+
+        {% if bread.stock > 0 %}
+        <span class="stock">
+            예약 가능 · {{ bread.stock }}개
+        </span>
+        {% else %}
+        <span class="soldout">
+            현재 회차 품절
+        </span>
+        {% endif %}
+
+        <div class="quantity-row">
+
+            <span>예약 수량</span>
+
+            <input
+                class="quantity"
+                type="number"
+                name="bread_{{ bread.id }}"
+                min="0"
+                max="{{ bread.stock }}"
+                value="0"
+                aria-label="{{ bread.name }} 예약 수량"
+                oninput="updateTotal()"
+                {% if bread.stock == 0 %}
+                disabled
+                {% endif %}
+            >
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="reserve-box">
+
+    <div class="total">
+        <span>선택한 빵 수량</span>
+        <strong id="totalCount">0개</strong>
+    </div>
+
+    <button type="submit">
+        예약하기 · 대기번호 발급
+    </button>
+
+</div>
+
+</form>
+
+<div class="lookup" id="lookup">
+
+    <h2>내 대기번호 조회</h2>
+
+    <p>
+        발급받은 대기번호를 입력하면 현재 대기 상태를 확인할 수 있습니다.
+    </p>
+
+    <form action="/status" method="GET">
+
+        <input
+            type="number"
+            name="number"
+            min="1"
+            placeholder="대기번호를 입력해주세요"
+            required
+        >
+
+        <button type="submit">
+            대기 상태 확인
+        </button>
+
+    </form>
+
+</div>
+
+<div class="heading" id="guide">
+    <span>PICKUP GUIDE</span>
+    <h2>픽업 이용 안내</h2>
+</div>
+
+<div class="steps">
+
+    <div class="step">
+        <strong>01</strong>
+        원하는 빵 선택
+    </div>
+
+    <div class="step">
+        <strong>02</strong>
+        대기번호 발급
+    </div>
+
+    <div class="step">
+        <strong>03</strong>
+        호출 상태 확인
+    </div>
+
+    <div class="step">
+        <strong>04</strong>
+        매장에서 수령
+    </div>
+
+</div>
+
+</main>
+
+<footer>
+
+    <h2>성심당</h2>
+
+    <p>SUNGSIMDANG · DAEJEON · SINCE 1956</p>
+
+    <p>베이커리 대기 픽업 시범 서비스</p>
+
+    <p>경동대학교 클라우드 컴퓨팅 실기 프로젝트</p>
+
+    <p>비공식 교육용 프로젝트</p>
+
+    <p>소금빵 사진은 참고 이미지입니다.</p>
+
+    <a href="/admin">직원 운영자 화면</a>
+
+</footer>
+
+<script>
+function updateTotal() {
+    let total = 0;
+
+    document.querySelectorAll('.quantity').forEach(input => {
+        if (!input.disabled) {
+            total += Number(input.value) || 0;
+        }
+    });
+
+    document.getElementById('totalCount').textContent =
+        total + '개';
+}
+</script>
+
+</body>
+</html>
